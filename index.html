@@ -5,22 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hyderabad Transit Hub - Live Status Dashboard</title>
   <style>
-    /* Clean, modern styling optimized for mobile and desktop screens */
+    /* Base resets and layout container */
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background-color: #f8fafc; margin: 0; padding: 20px; color: #1e293b; }
     .container { max-width: 1050px; margin: 0 auto; }
     
-    /* Header Area */
+    /* Title and Subtitle Styling */
     header { text-align: center; margin-bottom: 24px; }
     h1 { color: #0f172a; margin-bottom: 6px; font-size: 28px; }
     .subtitle { color: #64748b; font-size: 15px; margin-top: 0; }
     
-    /* Mode Switcher Tabs */
+    /* Mode Switcher Tabs - Guaranteed Click Highlights */
     .tab-container { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; }
-    .tab-btn { padding: 12px 28px; border: 2px solid #cbd5e1; background: #ffffff; font-weight: 600; cursor: pointer; border-radius: 8px; font-size: 15px; color: #475569; transition: all 0.2s ease; }
-    .tab-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); }
+    .tab-btn { 
+      padding: 12px 28px; 
+      border: 2px solid #cbd5e1; 
+      background: #ffffff; 
+      font-weight: 600; 
+      cursor: pointer; 
+      border-radius: 8px; 
+      font-size: 15px; 
+      color: #475569; 
+      transition: all 0.2s ease; 
+    }
+    .tab-btn.active { 
+      background: #2563eb !important; 
+      color: #ffffff !important; 
+      border-color: #2563eb !important; 
+      box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); 
+    }
     
-    /* Controls Section */
+    /* Search and Selection Filters */
     .controls { display: flex; flex-wrap: wrap; gap: 12px; background: #ffffff; padding: 16px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; margin-bottom: 20px; }
     .controls input, .controls select, .controls button { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; outline: none; }
     .controls input { flex: 2; min-width: 220px; }
@@ -28,14 +43,14 @@
     .btn-refresh { background: #16a34a; color: white; border: none; font-weight: 600; cursor: pointer; transition: background 0.2s; }
     .btn-refresh:hover { background: #15803d; }
 
-    /* Live Data Table */
+    /* Live Data Display Table */
     .table-container { background: #ffffff; border-radius: 10px; overflow-x: auto; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th { background: #f1f5f9; color: #334155; padding: 14px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
     td { padding: 14px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
     tr:hover { background-color: #f8fafc; }
     
-    /* Color Badges for Movement Status */
+    /* Status Badges */
     .badge { padding: 4px 10px; border-radius: 20px; font-weight: 600; font-size: 12px; display: inline-block; }
     .status-ontime { background: #dcfce7; color: #166534; }
     .status-delayed { background: #fef3c7; color: #92400e; }
@@ -55,8 +70,8 @@
 
   <!-- Navigation Tabs to switch between Rail & Flight Modes -->
   <div class="tab-container">
-    <button class="tab-btn active" id="tab-trains" onclick="switchMode('trains')">🚆 Railway Stations</button>
-    <button class="tab-btn" id="tab-flights" onclick="switchMode('flights')">✈️ RGIA Airport</button>
+    <button type="button" class="tab-btn active" id="tab-trains" onclick="switchMode('trains')">🚆 Railway Stations</button>
+    <button type="button" class="tab-btn" id="tab-flights" onclick="switchMode('flights')">✈️ RGIA Airport</button>
   </div>
 
   <!-- Search and Dropdown Controls -->
@@ -70,7 +85,7 @@
     <input type="text" id="custom-search" placeholder="Search train/flight name, number, or city..." onkeyup="filterResults()">
 
     <!-- Simulated Live Refresh Button -->
-    <button class="btn-refresh" onclick="simulateLiveRefresh()">🔄 Refresh Feeds</button>
+    <button type="button" class="btn-refresh" onclick="simulateLiveRefresh()">🔄 Refresh Feeds</button>
   </div>
 
   <!-- Real-Time Data Table -->
@@ -88,15 +103,15 @@
   </div>
 
   <div class="footer-note">
-    <strong>💡 Faculty/Student Tip:</strong> Switch between Railway Stations and RGIA Airport using the top tabs. Click "Refresh Feeds" to simulate live track/gate status updates.
+    <strong>💡 Quick Switch Tip:</strong> Click either button at the top to toggle between Trains and Flights instantly.
   </div>
 </div>
 
 <script>
-  // Global variable to keep track of currently active tab ('trains' or 'flights')
+  // Global tracker for current active view ('trains' vs 'flights')
   let currentMode = 'trains';
 
-  // 1. EMBEDDED RAILWAY STATIONS & MOVEMENTS DATASET
+  // 1. RAILWAY STATIONS DATASET
   const trainHubs = {
     "SC": { name: "Secunderabad Junction (SC)" },
     "HYB": { name: "Hyderabad Nampally (HYB)" },
@@ -111,7 +126,7 @@
     { hub: "KCG", code: "17652", name: "Kacheguda Express", route: "KCG → MS", sched: "05:00 PM", exp: "05:15 PM", pf: "Platform 1", status: "Delayed" }
   ];
 
-  // 2. EMBEDDED RGIA AIRPORT & MOVEMENTS DATASET
+  // 2. RGIA AIRPORT DATASET
   const airportHubs = {
     "HYD": { name: "Rajiv Gandhi Int'l Airport (HYD)" }
   };
@@ -120,25 +135,39 @@
     { hub: "HYD", code: "6E 1408", name: "IndiGo", route: "HYD → DEL", sched: "08:30 AM", exp: "08:30 AM", gate: "Gate 18", status: "Boarding" },
     { hub: "HYD", code: "IX 2018", name: "Air India Express", route: "BOM → HYD", sched: "09:15 AM", exp: "09:35 AM", gate: "Belt 4", status: "Delayed" },
     { hub: "HYD", code: "EK 527", name: "Emirates", route: "HYD → DXB", sched: "10:20 AM", exp: "10:20 AM", gate: "Gate 22B", status: "On Time" },
-    { hub: "HYD", code: "SG 103", name: "SpiceJet", route: "HYD → MAA", sched: "11:45 AM", exp: "11:45 AM", gate: "Gate 08", status: "On Time" }
+    { hub: "HYD", code: "SG 103", name: "SpiceJet", route: "HYD → MAA", sched: "11:45 AM", exp: "11:45 AM", gate: "Gate 08", status: "On Time" },
+    { hub: "HYD", code: "AI 840", name: "Air India", route: "HYD → BLR", sched: "01:10 PM", exp: "01:10 PM", gate: "Gate 12", status: "On Time" }
   ];
 
-  // 3. INITIALIZE PAGE WHEN LOADED
+  // 3. INITIALIZE DISPLAY ON PAGE LOAD
   window.onload = function() {
     switchMode('trains');
   };
 
-  // 4. SWITCH BETWEEN TRAINS AND FLIGHTS MODE
-  function switchMode(mode) {
-    currentMode = mode;
-    document.getElementById('tab-trains').classList.toggle('active', mode === 'trains');
-    document.getElementById('tab-flights').classList.toggle('active', mode === 'flights');
+  // 4. SWITCH MODE FUNCTION (REBUILT FOR RELIABILITY)
+  function switchMode(selectedMode) {
+    currentMode = selectedMode;
+
+    const trainBtn = document.getElementById('tab-trains');
+    const flightBtn = document.getElementById('tab-flights');
+
+    // Update button visual styles explicitly
+    if (selectedMode === 'trains') {
+      trainBtn.classList.add('active');
+      flightBtn.classList.remove('active');
+    } else {
+      flightBtn.classList.add('active');
+      trainBtn.classList.remove('active');
+    }
     
+    // Clear the search bar upon switching tabs
+    document.getElementById('custom-search').value = '';
+
     populateHubSelector();
     loadHubData();
   }
 
-  // 5. POPULATE DROPDOWN FILTER BASED ON ACTIVE MODE
+  // 5. POPULATE DROPDOWN FILTER BASED ON MODE
   function populateHubSelector() {
     const selector = document.getElementById('hub-selector');
     selector.innerHTML = '<option value="ALL">Show All Locations</option>';
@@ -152,12 +181,12 @@
     }
   }
 
-  // 6. RENDER HEADERS & DATA INTO TABLE
+  // 6. LOAD TABLE DATA
   function loadHubData() {
     const selectedHub = document.getElementById('hub-selector').value;
     const headerRow = document.getElementById('table-headers');
     
-    // Dynamically set column headers for Train vs Flight view
+    // Dynamically update table headers
     if (currentMode === 'trains') {
       headerRow.innerHTML = `
         <th>Train No</th>
@@ -180,25 +209,23 @@
       `;
     }
 
-    // Filter array dataset according to dropdown selection
     const dataset = (currentMode === 'trains') ? trainMovements : flightMovements;
     const filteredData = (selectedHub === 'ALL') ? dataset : dataset.filter(item => item.hub === selectedHub);
 
     renderTableRows(filteredData);
   }
 
-  // 7. DRAW TABLE ROWS TO SCREEN
+  // 7. RENDER ROWS TO DOM
   function renderTableRows(data) {
     const dataBody = document.getElementById('data-rows');
     dataBody.innerHTML = '';
 
     if (data.length === 0) {
-      dataBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding: 20px;">No matching movement records found.</td></tr>`;
+      dataBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding: 20px;">No matching records found.</td></tr>`;
       return;
     }
 
     data.forEach(item => {
-      // Color badge styling logic based on current status
       let badgeClass = 'status-ontime';
       if (item.status === 'Delayed') badgeClass = 'status-delayed';
       if (item.status === 'Arriving') badgeClass = 'status-arriving';
@@ -219,7 +246,7 @@
     });
   }
 
-  // 8. SEARCH FILTER LOGIC FOR USER TYPING
+  // 8. SEARCH FILTER FUNCTION
   function filterResults() {
     const searchTerm = document.getElementById('custom-search').value.toLowerCase();
     const dataset = (currentMode === 'trains') ? trainMovements : flightMovements;
@@ -234,11 +261,10 @@
     renderTableRows(filtered);
   }
 
-  // 9. SIMULATION LOGIC FOR LIVE REFRESH BUTTON
+  // 9. SIMULATED REFRESH
   function simulateLiveRefresh() {
     const dataset = (currentMode === 'trains') ? trainMovements : flightMovements;
     
-    // Toggle delayed items back to on-time to demonstrate dynamic DOM updates
     dataset.forEach(item => {
       if (item.status === 'Delayed') {
         item.status = 'On Time';
